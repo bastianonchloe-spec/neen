@@ -36,7 +36,15 @@
         position: fixed;
         inset: 0;
         z-index: -1;
-        background: url("background.jpg?v=7") center/cover no-repeat;
+        background: url("background.webp?v=8") center/cover no-repeat;
+      }
+
+      /* Téléphone : la photo garde son sens d'origine, on en voit donc
+         beaucoup plus (l'image paysage y était coupée aux deux tiers). */
+      @media (max-width: 700px) {
+        body::before {
+          background-image: url("background-mobile.webp?v=1");
+        }
       }
 
       /* LOGO + LIENS */
@@ -624,8 +632,6 @@
         <img class="sticker sticker-button sticker-spin" src="stickers/bouton-bleu.webp" width="220" height="220" alt="" decoding="async" data-size="0.66" />
         <img class="sticker sticker-button sticker-spin" src="stickers/bouton-noir.webp" width="220" height="220" alt="" decoding="async" data-size="0.66" />
         <img class="sticker sticker-button sticker-spin" src="stickers/bouton-rouge.webp" width="520" height="517" alt="" decoding="async" data-size="0.66" />
-
-        <!-- Gemmes et cristaux : petit éclat au survol. -->
 
         <!-- Petites trouvailles, simplement posées sur la peinture. -->
         <img class="sticker sticker-spin" src="stickers/cachet-cire.webp" width="520" height="489" alt="" decoding="async" data-size="0.7" />
