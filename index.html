@@ -36,7 +36,7 @@
         position: fixed;
         inset: 0;
         z-index: -1;
-        background: url("background.jpg") center/cover no-repeat;
+        background: url("background.jpg?v=7") center/cover no-repeat;
       }
 
       /* LOGO + LIENS */
@@ -54,7 +54,7 @@
       }
 
       .hero-inner {
-        --logo-w: min(350px, 74vw);
+        --logo-w: min(430px, 84vw);
         position: relative;
         z-index: 2;
         display: flex;
@@ -108,42 +108,31 @@
         will-change: transform;
       }
 
-      .flyer-a {
-        --w: clamp(90px, 10vw, 150px);
-        transform: translate3d(22vw, 26vh, 0) translate(-50%, -50%);
-      }
-
-      .flyer-c {
-        --w: clamp(70px, 7vw, 112px);
-        transform: translate3d(78vw, 72vh, 0) translate(-50%, -50%);
-      }
-
-      /* Coccinelle et scarabées : petits insectes, tailles relatives aux
-         libellules. Les deux scarabées ont exactement la taille de la
-         coccinelle. */
+      /* Coccinelle et scarabées : un seul insecte de chaque, tous de la
+         même taille. */
       .flyer-h,
+      .flyer-h2,
+      .flyer-h3,
       .flyer-k,
+      .flyer-k2,
+      .flyer-k3,
       .flyer-l,
-      .flyer-m,
-      .flyer-n {
+      .flyer-l2,
+      .flyer-l3 {
         --w: clamp(22px, 2.5vw, 36px);
         transform: translate3d(72vw, 62vh, 0) translate(-50%, -50%);
       }
 
       @media (max-width: 700px) {
-        .flyer-a {
-          --w: clamp(64px, 15vw, 96px);
-        }
-
-        .flyer-c {
-          --w: clamp(52px, 12vw, 76px);
-        }
-
         .flyer-h,
+        .flyer-h2,
+        .flyer-h3,
         .flyer-k,
+        .flyer-k2,
+        .flyer-k3,
         .flyer-l,
-        .flyer-m,
-        .flyer-n {
+        .flyer-l2,
+        .flyer-l3 {
           --w: clamp(20px, 5vw, 30px);
         }
       }
@@ -178,7 +167,6 @@
       }
 
       .sticker-button,
-      .sticker-gem,
       .sticker-spin,
       .sticker-bougie {
         pointer-events: auto;
@@ -211,7 +199,7 @@
         filter: brightness(1.05) drop-shadow(0 0 7px rgba(255, 246, 214, 0.85));
       }
 
-      /* Objets ronds (boutons, fleurs, café) : un tour complet sur eux-mêmes. */
+      /* Objets ronds (boutons, café) : un tour complet sur eux-mêmes. */
       @keyframes sticker-spin {
         from {
           transform: rotate(var(--rot, 0deg));
@@ -286,18 +274,6 @@
 
       .night.is-dim {
         opacity: 0.34;
-      }
-
-      /* Gemmes : le brillant s'allume tout de suite et reste tant que la
-         souris est dessus (aucun délai, aucun clignotement). */
-      .sticker-gem {
-        transition: filter 0.12s ease;
-      }
-
-      .sticker-gem:hover {
-        filter: brightness(1.28) saturate(1.18)
-          drop-shadow(0 0 7px rgba(255, 248, 220, 0.95))
-          drop-shadow(0 0 18px rgba(255, 190, 225, 0.8));
       }
 
       /* Objets qui se balancent de -15° à +15° au survol. Le balancement
@@ -426,7 +402,6 @@
       @media (prefers-reduced-motion: reduce) {
         .coquillage img,
         .sticker-button:hover,
-        .sticker-gem:hover,
         .sticker-star:hover,
         .sticker-spin:hover,
         .sticker-swing:hover,
@@ -629,7 +604,7 @@
         }
 
         .hero-inner {
-          --logo-w: min(300px, 82vw);
+          --logo-w: min(340px, 88vw);
         }
       }
     </style>
@@ -643,7 +618,6 @@
       <div class="stickers">
         <!-- Étoiles : zoom au survol, scintillement au clic. -->
         <img class="sticker sticker-star" src="stickers/etoile-jean.webp" width="520" height="496" alt="" decoding="async" data-size="1" />
-        <img class="sticker sticker-star" src="stickers/etoile-leopard.webp" width="520" height="496" alt="" decoding="async" data-size="1" />
         <img class="sticker sticker-star" src="stickers/etoile-vache.webp" width="520" height="487" alt="" decoding="async" data-size="1" />
 
         <!-- Boutons : va-et-vient au survol. -->
@@ -652,13 +626,9 @@
         <img class="sticker sticker-button sticker-spin" src="stickers/bouton-rouge.webp" width="520" height="517" alt="" decoding="async" data-size="0.66" />
 
         <!-- Gemmes et cristaux : petit éclat au survol. -->
-        <img class="sticker sticker-gem" src="stickers/gemme-bleue.webp" width="134" height="220" alt="" decoding="async" data-size="0.58" />
-        <img class="sticker sticker-gem" src="stickers/cristal-jaune.webp" width="150" height="220" alt="" decoding="async" data-size="0.58" />
-        <img class="sticker sticker-gem" src="stickers/cristal-rose.webp" width="153" height="220" alt="" decoding="async" data-size="0.46" />
 
         <!-- Petites trouvailles, simplement posées sur la peinture. -->
         <img class="sticker sticker-spin" src="stickers/cachet-cire.webp" width="520" height="489" alt="" decoding="async" data-size="0.7" />
-        <img class="sticker sticker-spin" src="stickers/myrtille.webp" width="520" height="479" alt="" decoding="async" data-size="0.42" />
         <span class="sticker sticker-bougie" role="button" tabindex="0" aria-label="Bougie" data-upright="1" data-size="0.72">
           <img src="stickers/bougie.webp" width="374" height="520" alt="" decoding="async"
                data-lit="stickers/bougie.webp" data-out="stickers/bougie-eteinte.webp" />
@@ -670,24 +640,24 @@
         <img class="sticker sticker-swing" src="stickers/fer-a-cheval.webp" width="485" height="520" alt="" decoding="async" data-size="0.6" />
         <img class="sticker sticker-swing" src="stickers/miel.webp" width="409" height="520" alt="" decoding="async" data-size="0.8" />
         <img class="sticker sticker-spin" src="stickers/oeuf.webp" width="520" height="476" alt="" decoding="async" data-size="0.95" />
-        <img class="sticker sticker-spin" src="stickers/pensee.webp" width="520" height="515" alt="" decoding="async" data-size="0.85" />
         <img class="sticker sticker-spin" src="stickers/piece.webp" width="520" height="516" alt="" decoding="async" data-size="0.85" />
         <img class="sticker sticker-swing sticker-theiere" src="stickers/theiere.webp" width="464" height="306" alt="" decoding="async" data-size="0.95" role="button" tabindex="0" aria-label="Théière" />
         <img class="sticker sticker-swing sticker-timbre" src="stickers/timbre.webp" width="423" height="520" alt="" decoding="async" data-size="0.78" role="button" tabindex="0" aria-label="Timbre" />
-        <img class="sticker sticker-spin" src="stickers/tournesol.webp" width="472" height="458" alt="" decoding="async" data-size="0.78" />
       </div>
       <!-- INSECTES EN VOL -->
       <div class="flyers">
-        <span class="flyer flyer-a" role="button" tabindex="0" aria-label="Libellule"><img src="stickers/libellule-rayee.webp" alt="" /></span>
-        <span class="flyer flyer-c" role="button" tabindex="0" aria-label="Libellule"><img src="stickers/libellule-rayee.webp" alt="" /></span>
         <span class="flyer flyer-h" role="button" tabindex="0" aria-label="Coccinelle"><img src="stickers/coccinelle.webp" alt="" /></span>
+        <span class="flyer flyer-h2" role="button" tabindex="0" aria-label="Coccinelle"><img src="stickers/coccinelle.webp" alt="" /></span>
+        <span class="flyer flyer-h3" role="button" tabindex="0" aria-label="Coccinelle"><img src="stickers/coccinelle.webp" alt="" /></span>
         <span class="flyer flyer-k" role="button" tabindex="0" aria-label="Scarabée bleu"><img src="stickers/scarabee-bleu.webp" alt="" /></span>
+        <span class="flyer flyer-k2" role="button" tabindex="0" aria-label="Scarabée bleu"><img src="stickers/scarabee-bleu.webp" alt="" /></span>
+        <span class="flyer flyer-k3" role="button" tabindex="0" aria-label="Scarabée bleu"><img src="stickers/scarabee-bleu.webp" alt="" /></span>
         <span class="flyer flyer-l" role="button" tabindex="0" aria-label="Scarabée jaune"><img src="stickers/scarabee-jaune.webp" alt="" /></span>
-        <span class="flyer flyer-m" role="button" tabindex="0" aria-label="Coccinelle"><img src="stickers/coccinelle.webp" alt="" /></span>
-        <span class="flyer flyer-n" role="button" tabindex="0" aria-label="Scarabée bleu"><img src="stickers/scarabee-bleu.webp" alt="" /></span>
+        <span class="flyer flyer-l2" role="button" tabindex="0" aria-label="Scarabée jaune"><img src="stickers/scarabee-jaune.webp" alt="" /></span>
+        <span class="flyer flyer-l3" role="button" tabindex="0" aria-label="Scarabée jaune"><img src="stickers/scarabee-jaune.webp" alt="" /></span>
       </div>
       <div class="hero-inner">
-        <img class="site-logo" src="logo-neen.webp" alt="neen" />
+        <img class="site-logo" src="logo-neen-brode.webp?v=1" alt="neen" />
         <div class="labels">
           <div class="label-row">
           <a
@@ -698,7 +668,7 @@
             aria-label="Instagram"
           >
             <img
-              src="labels/instagram.webp?v=4"
+              src="labels/instagram.webp?v=6"
               alt="Instagram"
               decoding="async"
             />
@@ -712,7 +682,7 @@
             aria-label="Spotify"
           >
             <img
-              src="labels/spotify.webp?v=4"
+              src="labels/spotify.webp?v=6"
               alt="Spotify"
               decoding="async"
             />
@@ -728,7 +698,7 @@
             aria-label="YouTube"
           >
             <img
-              src="labels/youtube.webp?v=4"
+              src="labels/youtube.webp?v=6"
               alt="YouTube"
               decoding="async"
             />
@@ -740,7 +710,7 @@
             aria-label="Email"
           >
             <img
-              src="labels/mail.webp?v=4"
+              src="labels/mail.webp?v=6"
               alt="Email"
               decoding="async"
             />
@@ -756,7 +726,7 @@
             aria-label="Apple Music"
           >
             <img
-              src="labels/apple-music.webp?v=4"
+              src="labels/apple-music.webp?v=6"
               alt="Apple Music"
               decoding="async"
             />
@@ -770,7 +740,7 @@
             aria-label="Deezer"
           >
             <img
-              src="labels/deezer.webp?v=4"
+              src="labels/deezer.webp?v=6"
               alt="Deezer"
               decoding="async"
             />
@@ -785,9 +755,6 @@
     <aside class="coquillages" aria-label="Petite collection de coquillages">
       <span class="coquillage coquillage-turban" role="button" tabindex="0" aria-label="Coquillage turban vert" data-size="0.62">
         <img src="stickers/coquillage-turban.webp" width="200" height="260" alt="" />
-      </span>
-      <span class="coquillage coquillage-cowrie-tigre" role="button" tabindex="0" aria-label="Coquillage tigré">
-        <img src="stickers/coquillage-cowrie-tigre.webp" width="168" height="260" alt="" />
       </span>
       <span class="coquillage coquillage-cone-olive" role="button" tabindex="0" aria-label="Coquillage conique olive">
         <img src="stickers/coquillage-cone-olive.webp" width="142" height="260" alt="" />
@@ -812,13 +779,15 @@
         //           toujours orienté dans l'axe du déplacement.
         // base = orientation de la tête dans l'image, en degrés.
         const specs = [
-          { sel: ".flyer-a", kind: "fly", base: -90, ax: 0.44, ay: 0.42, fx: 1, fy: 2, px: 0.0, py: 1.4, rf: 6, rp: 0.4, period: 58 },
-          { sel: ".flyer-c", kind: "fly", base: -90, ax: 0.30, ay: 0.45, fx: 2, fy: 1, px: 3.6, py: 2.2, rf: 5, rp: 3.4, period: 74 },
           { sel: ".flyer-h", kind: "crawl", base: -90, ax: 0.34, ay: 0.36, fx: 1, fy: 2, px: 0.6, py: 4.2, rf: 2, rp: 1.1, period: 96, gait: 7.0, gaitAmp: 2.2 },
           { sel: ".flyer-k", kind: "crawl", base: -90, ax: 0.38, ay: 0.40, fx: 2, fy: 1, px: 2.9, py: 0.7, rf: 3, rp: 2.4, period: 108, gait: 6.0, gaitAmp: 2.6 },
           { sel: ".flyer-l", kind: "crawl", base: -90, ax: 0.33, ay: 0.38, fx: 1, fy: 3, px: 3.7, py: 2.6, rf: 2, rp: 4.1, period: 118, gait: 6.4, gaitAmp: 2.4 },
-          { sel: ".flyer-m", kind: "crawl", base: -90, ax: 0.30, ay: 0.33, fx: 2, fy: 2, px: 1.7, py: 5.1, rf: 4, rp: 0.8, period: 84, gait: 7.4, gaitAmp: 2.3 },
-          { sel: ".flyer-n", kind: "crawl", base: -90, ax: 0.35, ay: 0.34, fx: 2, fy: 3, px: 5.2, py: 1.9, rf: 3, rp: 3.9, period: 97, gait: 6.2, gaitAmp: 2.5 },
+          { sel: ".flyer-h2", kind: "crawl", base: -90, ax: 0.29, ay: 0.41, fx: 2, fy: 1, px: 2.4, py: 1.6, rf: 3, rp: 0.3, period: 103, gait: 6.8, gaitAmp: 2.1 },
+          { sel: ".flyer-h3", kind: "crawl", base: -90, ax: 0.42, ay: 0.28, fx: 1, fy: 2, px: 5.0, py: 3.3, rf: 4, rp: 2.9, period: 91, gait: 7.2, gaitAmp: 2.5 },
+          { sel: ".flyer-k2", kind: "crawl", base: -90, ax: 0.31, ay: 0.35, fx: 3, fy: 2, px: 1.2, py: 5.0, rf: 2, rp: 1.8, period: 112, gait: 5.8, gaitAmp: 2.7 },
+          { sel: ".flyer-k3", kind: "crawl", base: -90, ax: 0.40, ay: 0.33, fx: 1, fy: 2, px: 3.9, py: 0.5, rf: 5, rp: 4.4, period: 86, gait: 6.6, gaitAmp: 2.0 },
+          { sel: ".flyer-l2", kind: "crawl", base: -90, ax: 0.35, ay: 0.44, fx: 2, fy: 1, px: 0.9, py: 2.7, rf: 3, rp: 3.1, period: 124, gait: 6.2, gaitAmp: 2.6 },
+          { sel: ".flyer-l3", kind: "crawl", base: -90, ax: 0.27, ay: 0.37, fx: 2, fy: 3, px: 4.6, py: 1.1, rf: 4, rp: 0.9, period: 99, gait: 7.0, gaitAmp: 2.2 },
         ]
           .map((s) => {
             const el = document.querySelector(s.sel);
@@ -1097,7 +1066,7 @@
           );
           // Les objets prennent la taille qu'ils ont sur la maquette : un
           // peu plus présents sur la peinture, sans devenir envahissants.
-          const BOOST = 1.45;
+          const BOOST = mobile ? 1.45 : 1.62;
           // Sur téléphone, tout le monde s'aligne sur la taille du champignon.
           const champignon = base * 0.9 * BOOST * 0.95;
 
@@ -1140,7 +1109,7 @@
                 h *= 0.86;
               }
               const candidates = [];
-              for (let tryI = 0; tryI < 900 && candidates.length < 40; tryI++) {
+              for (let tryI = 0; tryI < 3000 && candidates.length < 80; tryI++) {
                 const rot = upright
                   ? 0
                   : kind === "shell"
