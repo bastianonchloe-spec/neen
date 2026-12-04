@@ -16,7 +16,7 @@
       }
 
       html {
-        background-color: #f7f1ee;
+        background-color: #0d0d0d;
       }
 
       body {
@@ -36,14 +36,14 @@
         position: fixed;
         inset: 0;
         z-index: -1;
-        background: url("background.webp?v=9") center/cover no-repeat;
+        background: url("background.webp?v=11") center/cover no-repeat;
       }
 
       /* Téléphone : la photo garde son sens d'origine, on en voit donc
          beaucoup plus (l'image paysage y était coupée aux deux tiers). */
       @media (max-width: 700px) {
         body::before {
-          background-image: url("background-mobile.webp?v=2");
+          background-image: url("background-mobile.webp?v=4");
         }
       }
 
@@ -618,6 +618,8 @@
     </style>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="preload" as="image" href="stickers/bougie-eteinte.webp">
+    <link rel="preload" as="image" href="background.webp?v=11" media="(min-width: 701px)">
+    <link rel="preload" as="image" href="background-mobile.webp?v=4" media="(max-width: 700px)">
   </head>
   <body>
     <!-- LOGO -->
@@ -663,7 +665,7 @@
         <span class="flyer flyer-l3" role="button" tabindex="0" aria-label="Scarabée jaune"><img src="stickers/scarabee-jaune.webp" alt="" /></span>
       </div>
       <div class="hero-inner">
-        <img class="site-logo" src="logo-neen-brode.webp?v=1" alt="neen" />
+        <img class="site-logo" src="logo-neen-brode.webp?v=2" alt="neen" />
         <div class="labels">
           <div class="label-row">
           <a
