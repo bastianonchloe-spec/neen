@@ -424,7 +424,7 @@
 
       /* ÉTIQUETTES PAPIER */
       .labels {
-        width: min(346px, 50.4vw);
+        width: min(430px, 56vw);
         display: flex;
         flex-direction: column;
         row-gap: clamp(0.6rem, 1.6vh, 1rem);
@@ -440,7 +440,7 @@
       .label-link {
         display: block;
         width: 100%;
-        max-width: 167px;
+        max-width: 209px;
         transform: rotate(var(--rot, 0deg)) scale(var(--scale, 1));
         transform-origin: 50% 50%;
         filter: drop-shadow(0 7px 11px rgba(45, 35, 45, 0.3));
@@ -491,7 +491,6 @@
 
       .label-apple-music {
         --rot: -2deg;
-        --scale: 1.3;
         justify-self: start;
         grid-column: 1;
         grid-row: 3;
@@ -545,10 +544,9 @@
         transform: translateY(-2px);
       }
 
-      /* Téléphone : chaque rangée d'étiquettes s'étire d'une ligne latérale du
-         logo à l'autre. Les deux étiquettes d'une même rangée se partagent la
-         largeur au prorata de la taille de leur écriture (--share), pour que
-         la typographie manuscrite ait la même hauteur de part et d'autre. */
+      /* Téléphone : chaque rangée de pansements s'étire d'une ligne latérale
+         du logo à l'autre ; les deux pansements d'une rangée se partagent la
+         largeur à parts égales. */
       @media (max-width: 700px) {
         .labels {
           width: var(--logo-w);
@@ -573,21 +571,21 @@
         }
 
         .label-instagram {
-          --share: 2.38;
+          --share: 1;
         }
 
         .label-spotify {
-          --share: 2.62;
+          --share: 1;
           margin-top: 0.5rem;
         }
 
         .label-youtube {
-          --share: 2.34;
+          --share: 1;
           margin-left: 0;
         }
 
         .label-mail {
-          --share: 2.27;
+          --share: 1;
         }
 
         /* Deezer et Apple Music côte à côte, mais Deezer à gauche et Apple
@@ -595,13 +593,13 @@
            Deezer une taille correcte ; les deux restent collées aux lignes
            latérales du logo. */
         .label-deezer {
-          --share: 2.2;
+          --share: 1;
           order: 1;
           margin-top: 0.4rem;
         }
 
         .label-apple-music {
-          --share: 2.7;
+          --share: 1;
           order: 2;
         }
       }
@@ -676,7 +674,7 @@
             aria-label="Instagram"
           >
             <img
-              src="labels/instagram.webp?v=6"
+              src="labels/pansement-instagram.webp?v=1"
               alt="Instagram"
               decoding="async"
             />
@@ -690,7 +688,7 @@
             aria-label="Spotify"
           >
             <img
-              src="labels/spotify.webp?v=6"
+              src="labels/pansement-spotify.webp?v=1"
               alt="Spotify"
               decoding="async"
             />
@@ -706,7 +704,7 @@
             aria-label="YouTube"
           >
             <img
-              src="labels/youtube.webp?v=6"
+              src="labels/pansement-youtube.webp?v=1"
               alt="YouTube"
               decoding="async"
             />
@@ -718,7 +716,7 @@
             aria-label="Email"
           >
             <img
-              src="labels/mail.webp?v=6"
+              src="labels/pansement-mail.webp?v=1"
               alt="Email"
               decoding="async"
             />
@@ -734,7 +732,7 @@
             aria-label="Apple Music"
           >
             <img
-              src="labels/apple-music.webp?v=6"
+              src="labels/pansement-apple-music.webp?v=1"
               alt="Apple Music"
               decoding="async"
             />
@@ -748,7 +746,7 @@
             aria-label="Deezer"
           >
             <img
-              src="labels/deezer.webp?v=6"
+              src="labels/pansement-deezer.webp?v=1"
               alt="Deezer"
               decoding="async"
             />
