@@ -400,28 +400,28 @@
         }
       }
 
-      /* ÉTIQUETTES PAPIER */
+      /* TITRES EN STRASS */
       .labels {
-        width: min(346px, 50.4vw);
+        /* Les titres restent dans la largeur du logo : jamais au-delà. */
+        width: var(--logo-w);
+        --h: 43px;
         display: flex;
         flex-direction: column;
-        row-gap: clamp(0.6rem, 1.6vh, 1rem);
+        row-gap: clamp(0.5rem, 1.4vh, 0.9rem);
       }
 
       .label-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: clamp(0.4rem, 1vw, 0.8rem);
+        display: flex;
+        justify-content: center;
         align-items: center;
+        column-gap: clamp(0.55rem, 1.2vw, 0.85rem);
       }
 
       .label-link {
         display: block;
-        width: 100%;
-        max-width: 167px;
         transform: rotate(var(--rot, 0deg)) scale(var(--scale, 1));
         transform-origin: 50% 50%;
-        filter: drop-shadow(0 7px 11px rgba(45, 35, 45, 0.3));
+        filter: drop-shadow(0 2px 4px rgba(24, 16, 16, 0.55)) drop-shadow(0 7px 12px rgba(24, 16, 16, 0.35));
         transition:
           transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
           filter 0.28s ease;
@@ -430,65 +430,44 @@
 
       .label-link img {
         display: block;
-        width: 100%;
-        height: auto;
+        height: var(--h);
+        width: auto;
         pointer-events: none;
       }
 
       .label-link:hover {
         transform: rotate(0deg) scale(calc(var(--scale, 1) * 1.045));
-        filter: drop-shadow(0 14px 20px rgba(45, 35, 45, 0.38));
+        filter: drop-shadow(0 3px 5px rgba(24, 16, 16, 0.6)) drop-shadow(0 12px 16px rgba(24, 16, 16, 0.4));
       }
 
       .label-link:active {
         transform: rotate(0deg) scale(calc(var(--scale, 1) * 0.985));
       }
 
+      /* De légers écarts d'angle : les titres sont posés à la main, pas
+         imprimés en colonnes. */
       .label-instagram {
-        --rot: -3deg;
-        justify-self: start;
-        grid-column: 1;
-        grid-row: 1;
+        --rot: -1.4deg;
       }
 
       .label-spotify {
-        --rot: 2.5deg;
-        justify-self: end;
-        grid-column: 2;
-        grid-row: 1;
-        margin-top: 0.6rem;
+        --rot: 1.2deg;
       }
 
       .label-youtube {
-        --rot: 1.8deg;
-        justify-self: center;
-        grid-column: 1;
-        grid-row: 2;
-        margin-left: 4%;
-      }
-
-      .label-apple-music {
-        --rot: -2deg;
-        --scale: 1.3;
-        justify-self: start;
-        grid-column: 1;
-        grid-row: 3;
-      }
-
-      .label-deezer {
-        --rot: 2.8deg;
-        justify-self: end;
-        grid-column: 2;
-        grid-row: 3;
-        margin-top: 0.5rem;
+        --rot: -1deg;
       }
 
       .label-mail {
-        --rot: -1.5deg;
-        justify-self: end;
-        grid-column: 2;
-        grid-row: 2;
-        margin-top: 0.6rem;
+        --rot: 1.6deg;
+      }
+
+      .label-apple-music {
+        --rot: -1.2deg;
+      }
+
+      .label-deezer {
+        --rot: 1.4deg;
       }
 
       .socials {
@@ -523,64 +502,17 @@
         transform: translateY(-2px);
       }
 
-      /* Téléphone : chaque rangée d'étiquettes s'étire d'une ligne latérale du
-         logo à l'autre. Les deux étiquettes d'une même rangée se partagent la
-         largeur au prorata de la taille de leur écriture (--share), pour que
-         la typographie manuscrite ait la même hauteur de part et d'autre. */
+      /* Téléphone : les six titres tiennent sur la largeur du logo, deux par
+         rangée, à la même hauteur de lettres que sur ordinateur. */
       @media (max-width: 700px) {
         .labels {
           width: var(--logo-w);
-          /* Les papiers restent à l'aplomb des lignes du logo sans que leur
-             bord déchiré soit pile dessus (ce qui donnait l'impression d'un
-             rognage net) : 9 px de respiration de chaque côté. */
-          padding-inline: 9px;
-          row-gap: 0.9rem;
+          --h: clamp(24px, 8.6vw, 34px);
+          row-gap: 0.7rem;
         }
 
         .label-row {
-          display: flex;
-          column-gap: 0.35rem;
-          align-items: center;
-        }
-
-        .label-link {
-          min-width: 0;
-          max-width: none;
-          --scale: 1;
-          flex: var(--share, 1) 1 0;
-        }
-
-        .label-instagram {
-          --share: 2.38;
-        }
-
-        .label-spotify {
-          --share: 2.62;
-          margin-top: 0.5rem;
-        }
-
-        .label-youtube {
-          --share: 2.34;
-          margin-left: 0;
-        }
-
-        .label-mail {
-          --share: 2.27;
-        }
-
-        /* Deezer et Apple Music côte à côte, mais Deezer à gauche et Apple
-           Music à droite. Apple Music est un peu rétrécie pour laisser à
-           Deezer une taille correcte ; les deux restent collées aux lignes
-           latérales du logo. */
-        .label-deezer {
-          --share: 2.2;
-          order: 1;
-          margin-top: 0.4rem;
-        }
-
-        .label-apple-music {
-          --share: 2.7;
-          order: 2;
+          column-gap: 0.45rem;
         }
       }
 
@@ -642,20 +574,6 @@
         <div class="labels">
           <div class="label-row">
           <a
-            class="label-link label-instagram"
-            href="https://www.instagram.com/neen.fm/"
-            target="_blank"
-            rel="noopener"
-            aria-label="Instagram"
-          >
-            <img
-              src="labels/instagram.webp?v=6"
-              alt="Instagram"
-              decoding="async"
-            />
-          </a>
-
-          <a
             class="label-link label-spotify"
             href="https://open.spotify.com/artist/1ocUpH21N3k8H60xNWJ0OX?si=JLG39TniQGWUm19swnYseQ"
             target="_blank"
@@ -663,24 +581,8 @@
             aria-label="Spotify"
           >
             <img
-              src="labels/spotify.webp?v=6"
+              src="labels/strass-spotify.webp?v=6"
               alt="Spotify"
-              decoding="async"
-            />
-          </a>
-          </div>
-
-          <div class="label-row">
-          <a
-            class="label-link label-youtube"
-            href="https://youtu.be/-gjMbGog5sU?si=s8XahSGEcQchLH_8"
-            target="_blank"
-            rel="noopener"
-            aria-label="YouTube"
-          >
-            <img
-              src="labels/youtube.webp?v=6"
-              alt="YouTube"
               decoding="async"
             />
           </a>
@@ -691,8 +593,38 @@
             aria-label="Email"
           >
             <img
-              src="labels/mail.webp?v=6"
+              src="labels/strass-mail.webp?v=7"
               alt="Email"
+              decoding="async"
+            />
+          </a>
+          </div>
+
+          <div class="label-row">
+          <a
+            class="label-link label-instagram"
+            href="https://www.instagram.com/neen.fm/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+          >
+            <img
+              src="labels/strass-instagram.webp?v=6"
+              alt="Instagram"
+              decoding="async"
+            />
+          </a>
+
+          <a
+            class="label-link label-youtube"
+            href="https://youtu.be/-gjMbGog5sU?si=s8XahSGEcQchLH_8"
+            target="_blank"
+            rel="noopener"
+            aria-label="YouTube"
+          >
+            <img
+              src="labels/strass-youtube.webp?v=6"
+              alt="YouTube"
               decoding="async"
             />
           </a>
@@ -707,7 +639,7 @@
             aria-label="Apple Music"
           >
             <img
-              src="labels/apple-music.webp?v=6"
+              src="labels/strass-apple-music.webp?v=6"
               alt="Apple Music"
               decoding="async"
             />
@@ -721,7 +653,7 @@
             aria-label="Deezer"
           >
             <img
-              src="labels/deezer.webp?v=6"
+              src="labels/strass-deezer.webp?v=6"
               alt="Deezer"
               decoding="async"
             />
