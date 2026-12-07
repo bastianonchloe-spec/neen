@@ -30,21 +30,16 @@
         overflow: hidden;
       }
 
-      /* FOND PEINTURE */
+      /* FOND PEINTURE — léger zoom pour que la tache noire passe sous le
+         logo et sous les six titres. */
       body::before {
         content: "";
         position: fixed;
         inset: 0;
         z-index: -1;
         background: url("background.webp?v=14") center/cover no-repeat;
-      }
-
-      /* Téléphone : la photo garde son sens d'origine, on en voit donc
-         beaucoup plus (l'image paysage y était coupée aux deux tiers). */
-      @media (max-width: 700px) {
-        body::before {
-          background-image: url("background-mobile.webp?v=7");
-        }
+        transform: scale(var(--bg-z, 1.18)) translateY(var(--bg-ty, -6%));
+        transform-origin: 50% 50%;
       }
 
       /* LOGO + LIENS */
@@ -407,7 +402,7 @@
         --h: 43px;
         display: flex;
         flex-direction: column;
-        row-gap: clamp(0.5rem, 1.4vh, 0.9rem);
+        row-gap: clamp(0.75rem, 2.6vh, 1.5rem);
       }
 
       .label-row {
@@ -508,7 +503,7 @@
         .labels {
           width: var(--logo-w);
           --h: clamp(24px, 8.6vw, 34px);
-          row-gap: 0.7rem;
+          row-gap: 1.15rem;
         }
 
         .label-row {
@@ -529,7 +524,6 @@
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="preload" as="image" href="stickers/bougie-eteinte.webp">
     <link rel="preload" as="image" href="background.webp?v=14" media="(min-width: 701px)">
-    <link rel="preload" as="image" href="background-mobile.webp?v=7" media="(max-width: 700px)">
   </head>
   <body>
     <!-- LOGO -->
@@ -593,7 +587,7 @@
             aria-label="Email"
           >
             <img
-              src="labels/strass-mail.webp?v=7"
+              src="labels/strass-mail.webp?v=8"
               alt="Email"
               decoding="async"
             />
@@ -653,7 +647,7 @@
             aria-label="Deezer"
           >
             <img
-              src="labels/strass-deezer.webp?v=6"
+              src="labels/strass-deezer.webp?v=8"
               alt="Deezer"
               decoding="async"
             />
