@@ -624,7 +624,7 @@
             aria-label="Deezer"
           >
             <img
-              src="labels/leopard-deezer.webp?v=28"
+              src="labels/leopard-deezer.webp?v=29"
               alt="Deezer"
               decoding="async"
             />
@@ -736,14 +736,26 @@
           )
           .filter((s) => s && s.img);
 
-        // Bloc logo + libellés : les papillons le contournent, ils ne
-        // passent jamais derrière le texte.
+        // Zones occupées par le texte.
+        // Ordinateur : tout le bloc logo + libellés (les papillons le contournent).
+        // Téléphone : seulement les mots des boutons, pour qu'ils puissent
+        // longer leurs côtés et passer derrière « neen ».
         const heroInner = document.querySelector(".hero-inner");
-        let block = null;
+        let obstacles = [];
+        let tight = false;
         const measure = () => {
-          if (heroInner) {
+          obstacles = [];
+          tight = window.matchMedia("(max-width: 700px)").matches;
+          if (tight) {
+            for (const img of document.querySelectorAll(".label-link img")) {
+              const r = img.getBoundingClientRect();
+              if (r.width > 0) {
+                obstacles.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+              }
+            }
+          } else if (heroInner) {
             const r = heroInner.getBoundingClientRect();
-            block = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+            obstacles.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
           }
           for (const s of specs) {
             s.rad = Math.max(14, Math.max(s.el.offsetWidth, s.el.offsetHeight) * 0.42);
@@ -752,6 +764,12 @@
         measure();
         window.addEventListener("resize", measure);
         window.addEventListener("orientationchange", measure);
+        window.addEventListener("load", measure);
+        // Les libellés n'ont leur largeur définitive qu'une fois l'image
+        // chargée : on remesure à ce moment-là.
+        for (const img of document.querySelectorAll(".label-link img")) {
+          if (!img.complete) img.addEventListener("load", measure, { once: true });
+        }
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
         const start = performance.now();
@@ -826,46 +844,58 @@
               s.ang += diff * Math.min(1, 2.0 * olen * dt);
             }
 
-            // --- Contournement du bloc texte ----------------------------
-            if (block) {
-              const pad = s.rad + 16;
-              const L = block.l - pad;
-              const R = block.r + pad;
-              const T = block.t - pad;
-              const B = block.b + pad;
-              // Approche : on infléchit le cap pour glisser le long du bloc.
-              const dx = Math.max(L - s.x, 0, s.x - R);
-              const dy = Math.max(T - s.y, 0, s.y - B);
-              const dist = Math.hypot(dx, dy);
-              const zone = Math.min(W, H) * 0.16;
-              if (dist < zone) {
-                let ax = s.x < (L + R) / 2 ? -1 : 1;
-                let ay = s.y < (T + B) / 2 ? -1 : 1;
-                if (s.x > L && s.x < R) ax = 0;
-                if (s.y > T && s.y < B) ay = 0;
+            // --- Contournement des zones de texte ----------------------
+            if (obstacles.length) {
+              // Marge réduite sur téléphone : les ailes peuvent frôler les
+              // mots, et les papillons passent librement derrière « neen ».
+              const pad = tight ? Math.min(20, s.rad * 0.55) : s.rad + 16;
+              let best = null;
+              for (const o of obstacles) {
+                const L = o.l - pad;
+                const R = o.r + pad;
+                const T = o.t - pad;
+                const B = o.b + pad;
+                const dx = Math.max(L - s.x, 0, s.x - R);
+                const dy = Math.max(T - s.y, 0, s.y - B);
+                const dist = Math.hypot(dx, dy);
+                if (!best || dist < best.dist) best = { L, R, T, B, dist };
+              }
+              // Approche : on infléchit le cap pour glisser le long du texte.
+              const zone = Math.min(W, H) * (tight ? 0.10 : 0.16);
+              if (best && best.dist < zone) {
+                let ax = s.x < (best.L + best.R) / 2 ? -1 : 1;
+                let ay = s.y < (best.T + best.B) / 2 ? -1 : 1;
+                if (s.x > best.L && s.x < best.R) ax = 0;
+                if (s.y > best.T && s.y < best.B) ay = 0;
                 if (!ax && !ay) ax = s.vx >= 0 ? 1 : -1;
                 const away = Math.atan2(ay, ax);
                 const diff = ((away - s.ang + Math.PI * 3) % TAU) - Math.PI;
-                s.ang += diff * Math.min(1, 2.4 * (1 - dist / zone) * dt);
+                s.ang += diff * Math.min(1, 2.4 * (1 - best.dist / zone) * dt);
               }
-              // Sécurité : si un papillon touche le bloc, on le repousse.
-              if (s.x > L && s.x < R && s.y > T && s.y < B) {
-                const dL = s.x - L;
-                const dR = R - s.x;
-                const dT = s.y - T;
-                const dB = B - s.y;
+              // Sécurité : si un papillon touche la zone, on le repousse.
+              if (
+                best &&
+                s.x > best.L &&
+                s.x < best.R &&
+                s.y > best.T &&
+                s.y < best.B
+              ) {
+                const dL = s.x - best.L;
+                const dR = best.R - s.x;
+                const dT = s.y - best.T;
+                const dB = best.B - s.y;
                 const m = Math.min(dL, dR, dT, dB);
                 if (m === dL) {
-                  s.x = L;
+                  s.x = best.L;
                   s.vx = -Math.abs(s.vx) * 0.7;
                 } else if (m === dR) {
-                  s.x = R;
+                  s.x = best.R;
                   s.vx = Math.abs(s.vx) * 0.7;
                 } else if (m === dT) {
-                  s.y = T;
+                  s.y = best.T;
                   s.vy = -Math.abs(s.vy) * 0.7;
                 } else {
-                  s.y = B;
+                  s.y = best.B;
                   s.vy = Math.abs(s.vy) * 0.7;
                 }
                 s.ang = Math.atan2(s.vy, s.vx);
