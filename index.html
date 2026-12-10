@@ -30,16 +30,25 @@
         overflow: hidden;
       }
 
-      /* FOND PEINTURE — léger zoom pour que la tache noire passe sous le
-         logo et sous les six titres. */
+      /* FOND PEINTURE — le voile marron est incrusté dans la couche de fond,
+         il ne passe donc jamais devant le logo ni les boutons. */
       body::before {
         content: "";
         position: fixed;
         inset: 0;
         z-index: -1;
-        background: url("background.webp?v=14") center/cover no-repeat;
-        transform: scale(var(--bg-z, 1.18)) translateY(var(--bg-ty, -6%));
-        transform-origin: 50% 50%;
+        background:
+          linear-gradient(rgba(92, 55, 35, 0.17), rgba(92, 55, 35, 0.17)),
+          url("background.webp?v=16") center/cover no-repeat;
+      }
+
+      /* Téléphone : cadrage vertical, on garde toute la largeur des traînées. */
+      @media (max-width: 700px) {
+        body::before {
+          background-image:
+            linear-gradient(rgba(92, 55, 35, 0.17), rgba(92, 55, 35, 0.17)),
+            url("background-mobile.webp?v=11");
+        }
       }
 
       /* LOGO + LIENS */
@@ -57,7 +66,9 @@
       }
 
       .hero-inner {
-        --logo-w: min(430px, 84vw);
+        /* Le logo (et donc tout le bloc) se réduit aussi sur les écrans bas,
+           comme le navigateur intégré d'Instagram, pour tenir sans scroll. */
+        --logo-w: min(430px, 84vw, 48svh);
         position: relative;
         z-index: 2;
         display: flex;
@@ -87,13 +98,12 @@
         position: absolute;
         left: 0;
         top: 0;
-        width: var(--w);
+        width: calc(var(--w) * var(--s, 1));
         pointer-events: auto;
         cursor: pointer;
         user-select: none;
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;
-        will-change: transform;
       }
 
       .flyer:focus-visible {
@@ -102,41 +112,54 @@
         border-radius: 999px;
       }
 
-      .flyer img {
+      /* Papillons : une seule image, le battement d'ailes est calculé en JS
+         (bouffées rapides entrecoupées de glisses). */
+      .flyer .butterfly {
+        position: relative;
         display: block;
         width: 100%;
-        height: auto;
-        transform-origin: 50% 50%;
-        filter: drop-shadow(0 10px 16px rgba(40, 30, 50, 0.24));
-        will-change: transform;
+        aspect-ratio: var(--ar, 1);
+        filter: drop-shadow(0 8px 14px rgba(40, 30, 50, 0.26));
       }
 
-      /* Coccinelle et scarabées : un seul insecte de chaque, tous de la
-         même taille. */
-      .flyer-h,
-      .flyer-h2,
-      .flyer-h3,
-      .flyer-k,
-      .flyer-k2,
-      .flyer-k3,
-      .flyer-l,
-      .flyer-l2,
-      .flyer-l3 {
-        --w: clamp(22px, 2.5vw, 36px);
-        transform: translate3d(72vw, 62vh, 0) translate(-50%, -50%);
+      .butterfly .wing {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
       }
 
+      /* Tailles : les deux papillons couchés sont plus larges, les deux
+         papillons verticaux restent fins. */
+      .flyer-p1 {
+        --w: clamp(38px, 3.4vw, 54px);
+      }
+      .flyer-p2 {
+        --w: clamp(98px, 9.4vw, 142px);
+      }
+      .flyer-p3 {
+        --w: clamp(100px, 9.6vw, 146px);
+      }
+      .flyer-p4 {
+        --w: clamp(44px, 4vw, 62px);
+      }
+
+      /* Téléphone : un seul papillon de chaque variété. */
       @media (max-width: 700px) {
-        .flyer-h,
-        .flyer-h2,
-        .flyer-h3,
-        .flyer-k,
-        .flyer-k2,
-        .flyer-k3,
-        .flyer-l,
-        .flyer-l2,
-        .flyer-l3 {
-          --w: clamp(20px, 5vw, 30px);
+        .flyer-dup {
+          display: none;
+        }
+        .flyer-p1 {
+          --w: 44px;
+        }
+        .flyer-p2 {
+          --w: 100px;
+        }
+        .flyer-p3 {
+          --w: 102px;
+        }
+        .flyer-p4 {
+          --w: 52px;
         }
       }
 
@@ -399,10 +422,14 @@
       .labels {
         /* Les titres restent dans la largeur du logo : jamais au-delà. */
         width: var(--logo-w);
-        --h: 43px;
+        /* La hauteur suit la largeur du logo : le mot le plus long (YOUTUBE)
+           remplit la largeur, les autres restent centrés dessous. */
+        --h: min(calc(var(--logo-w) / 5.13), 12.5vh);
         display: flex;
         flex-direction: column;
-        row-gap: clamp(0.75rem, 2.6vh, 1.5rem);
+        align-items: center;
+        /* Espacement identique entre chaque ligne, proportionnel aux mots. */
+        row-gap: calc(var(--h) * 0.2);
       }
 
       .label-row {
@@ -439,30 +466,13 @@
         transform: rotate(0deg) scale(calc(var(--scale, 1) * 0.985));
       }
 
-      /* De légers écarts d'angle : les titres sont posés à la main, pas
-         imprimés en colonnes. */
-      .label-instagram {
-        --rot: -1.4deg;
-      }
-
-      .label-spotify {
-        --rot: 1.2deg;
-      }
-
-      .label-youtube {
-        --rot: -1deg;
-      }
-
-      .label-mail {
-        --rot: 1.6deg;
-      }
-
-      .label-apple-music {
-        --rot: -1.2deg;
-      }
-
+      /* Les quatre titres sont empilés : pas d'écart d'angle, pour que
+         l'espacement entre eux reste rigoureusement identique. */
+      .label-spotify,
+      .label-youtube,
+      .label-apple-music,
       .label-deezer {
-        --rot: 1.4deg;
+        --rot: 0deg;
       }
 
       .socials {
@@ -497,13 +507,10 @@
         transform: translateY(-2px);
       }
 
-      /* Téléphone : les six titres tiennent sur la largeur du logo, deux par
-         rangée, à la même hauteur de lettres que sur ordinateur. */
+      /* Téléphone : mêmes proportions, un titre par ligne. */
       @media (max-width: 700px) {
         .labels {
           width: var(--logo-w);
-          --h: clamp(24px, 8.6vw, 34px);
-          row-gap: 1.15rem;
         }
 
         .label-row {
@@ -517,51 +524,74 @@
         }
 
         .hero-inner {
-          --logo-w: min(340px, 88vw);
+          --logo-w: min(340px, 88vw, 48svh);
         }
       }
     </style>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="preload" as="image" href="stickers/bougie-eteinte.webp">
-    <link rel="preload" as="image" href="background.webp?v=14" media="(min-width: 701px)">
+    <link rel="preload" as="image" href="background-mobile.webp?v=11" media="(max-width: 700px)">
+    <link rel="preload" as="image" href="background.webp?v=16" media="(min-width: 701px)">
   </head>
   <body>
     <!-- LOGO -->
     <header class="hero">
-      <!-- STICKERS ÉPARPILLÉS -->
+      <!-- STICKERS ÉPARPILLÉS : dix étoiles, chaque modèle en double,
+           un exemplaire à gauche et un à droite. -->
       <div class="stickers">
         <!-- Étoiles : zoom au survol, scintillement au clic. -->
-        <img class="sticker sticker-star" src="stickers/etoile-vache.webp" width="520" height="487" alt="" decoding="async" data-size="1" />
-
-        <!-- Boutons : va-et-vient au survol. -->
-        <img class="sticker sticker-button sticker-spin" src="stickers/bouton-bleu.webp" width="220" height="220" alt="" decoding="async" data-size="0.66" />
-        <img class="sticker sticker-button sticker-spin" src="stickers/bouton-rouge.webp" width="520" height="517" alt="" decoding="async" data-size="0.66" />
-
-        <!-- Petites trouvailles, simplement posées sur la peinture. -->
-        <img class="sticker sticker-spin" src="stickers/cachet-cire.webp" width="520" height="489" alt="" decoding="async" data-size="0.7" />
-        <span class="sticker sticker-bougie" role="button" tabindex="0" aria-label="Bougie" data-upright="1" data-size="0.72">
-          <img src="stickers/bougie.webp" width="374" height="520" alt="" decoding="async"
-               data-lit="stickers/bougie.webp" data-out="stickers/bougie-eteinte.webp" />
-        </span>
-        <img class="sticker sticker-swing" src="stickers/champignon.webp" width="478" height="520" alt="" decoding="async" data-size="0.9" />
-        <img class="sticker sticker-spin" src="stickers/cafe.webp" width="496" height="500" alt="" decoding="async" data-size="0.88" />
-        <img class="sticker sticker-swing" src="stickers/mure.webp" width="343" height="495" alt="" decoding="async" data-size="0.95" />
-        <img class="sticker sticker-swing" src="stickers/cerises.webp" width="473" height="520" alt="" decoding="async" data-size="0.95" />
-        <img class="sticker sticker-swing" src="stickers/fer-a-cheval.webp" width="485" height="520" alt="" decoding="async" data-size="0.6" />
-        <img class="sticker sticker-swing" src="stickers/miel.webp" width="409" height="520" alt="" decoding="async" data-size="0.8" />
-        <img class="sticker sticker-spin" src="stickers/piece.webp" width="520" height="516" alt="" decoding="async" data-size="0.85" />
+        <img class="sticker sticker-star" data-side="left" data-vert="top" data-rot="-31" src="stickers/etoile-vache.webp" width="520" height="487" alt="" decoding="async" data-size="1" />
+        <img class="sticker sticker-star" data-side="right" data-vert="bottom" data-mtx=".50" data-mty=".78" data-rot="12" src="stickers/etoile-vache.webp" width="520" height="487" alt="" decoding="async" data-size=".92" />
+        <img class="sticker sticker-star" data-side="right" data-vert="top" data-rot="17" src="stickers/etoile-leopard.webp" width="520" height="496" alt="" decoding="async" data-size="1" />
+        <img class="sticker sticker-star" data-side="left" data-vert="bottom" data-mtx=".16" data-mty=".79" data-rot="-9" src="stickers/etoile-leopard.webp" width="520" height="496" alt="" decoding="async" data-size=".92" />
+        <img class="sticker sticker-star" data-side="left" data-vert="top" data-rot="-12" src="stickers/etoile-clous.webp?v=1" width="757" height="709" alt="" decoding="async" data-size="1" />
+        <img class="sticker sticker-star" data-side="right" data-vert="bottom" data-mtx=".84" data-mty=".79" data-rot="22" src="stickers/etoile-clous.webp?v=1" width="757" height="709" alt="" decoding="async" data-size=".92" />
+        <img class="sticker sticker-star" data-side="right" data-vert="top" data-rot="14" src="stickers/etoile-feutre-marron.webp?v=1" width="378" height="359" alt="" decoding="async" data-size=".85" />
+        <img class="sticker sticker-star" data-side="left" data-vert="bottom" data-mtx=".33" data-mty=".92" data-rot="-4" src="stickers/etoile-feutre-marron.webp?v=1" width="378" height="359" alt="" decoding="async" data-size=".8" />
+        <img class="sticker sticker-star" data-side="left" data-vert="top" data-rot="-26" src="stickers/etoile-ornement.webp?v=1" width="501" height="481" alt="" decoding="async" data-size=".85" />
+        <img class="sticker sticker-star" data-side="right" data-vert="bottom" data-mtx=".67" data-mty=".92" data-rot="31" src="stickers/etoile-ornement.webp?v=1" width="501" height="481" alt="" decoding="async" data-size=".8" />
       </div>
-      <!-- INSECTES EN VOL -->
+      <!-- PAPILLONS EN VOL -->
       <div class="flyers">
-        <span class="flyer flyer-h" role="button" tabindex="0" aria-label="Coccinelle"><img src="stickers/coccinelle.webp" alt="" /></span>
-        <span class="flyer flyer-h2" role="button" tabindex="0" aria-label="Coccinelle"><img src="stickers/coccinelle.webp" alt="" /></span>
-        <span class="flyer flyer-h3" role="button" tabindex="0" aria-label="Coccinelle"><img src="stickers/coccinelle.webp" alt="" /></span>
-        <span class="flyer flyer-k" role="button" tabindex="0" aria-label="Scarabée bleu"><img src="stickers/scarabee-bleu.webp" alt="" /></span>
-        <span class="flyer flyer-k2" role="button" tabindex="0" aria-label="Scarabée bleu"><img src="stickers/scarabee-bleu.webp" alt="" /></span>
-        <span class="flyer flyer-k3" role="button" tabindex="0" aria-label="Scarabée bleu"><img src="stickers/scarabee-bleu.webp" alt="" /></span>
-        <span class="flyer flyer-l" role="button" tabindex="0" aria-label="Scarabée jaune"><img src="stickers/scarabee-jaune.webp" alt="" /></span>
-        <span class="flyer flyer-l2" role="button" tabindex="0" aria-label="Scarabée jaune"><img src="stickers/scarabee-jaune.webp" alt="" /></span>
-        <span class="flyer flyer-l3" role="button" tabindex="0" aria-label="Scarabée jaune"><img src="stickers/scarabee-jaune.webp" alt="" /></span>
+        <span class="flyer flyer-p1" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 0.442">
+            <img class="wing" src="stickers/papillon-mite.webp" alt="" decoding="async" />
+          </span>
+        </span>
+        <span class="flyer flyer-p2" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 1.392">
+            <img class="wing" src="stickers/papillon-paon.webp" alt="" decoding="async" />
+          </span>
+        </span>
+        <span class="flyer flyer-p3" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 1.364">
+            <img class="wing" src="stickers/papillon-blanc.webp" alt="" decoding="async" />
+          </span>
+        </span>
+        <span class="flyer flyer-p4" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 0.53">
+            <img class="wing" src="stickers/papillon-rose.webp" alt="" decoding="async" />
+          </span>
+        </span>
+        <span class="flyer flyer-dup flyer-p1" style="--s: 0.86" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 0.442">
+            <img class="wing" src="stickers/papillon-mite.webp" alt="" decoding="async" />
+          </span>
+        </span>
+        <span class="flyer flyer-dup flyer-p2" style="--s: 0.88" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 1.392">
+            <img class="wing" src="stickers/papillon-paon.webp" alt="" decoding="async" />
+          </span>
+        </span>
+        <span class="flyer flyer-dup flyer-p3" style="--s: 0.9" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 1.364">
+            <img class="wing" src="stickers/papillon-blanc.webp" alt="" decoding="async" />
+          </span>
+        </span>
+        <span class="flyer flyer-dup flyer-p4" style="--s: 0.84" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 0.53">
+            <img class="wing" src="stickers/papillon-rose.webp" alt="" decoding="async" />
+          </span>
+        </span>
       </div>
       <div class="hero-inner">
         <img class="site-logo" src="logo-neen-chenille.webp?v=1" alt="neen" />
@@ -575,20 +605,8 @@
             aria-label="Spotify"
           >
             <img
-              src="labels/strass-spotify.webp?v=6"
+              src="labels/leopard-spotify.webp?v=12"
               alt="Spotify"
-              decoding="async"
-            />
-          </a>
-
-          <a
-            class="label-link label-mail"
-            href="mailto:neen.musique@gmail.com"
-            aria-label="Email"
-          >
-            <img
-              src="labels/strass-mail.webp?v=8"
-              alt="Email"
               decoding="async"
             />
           </a>
@@ -596,19 +614,21 @@
 
           <div class="label-row">
           <a
-            class="label-link label-instagram"
-            href="https://www.instagram.com/neen.fm/"
+            class="label-link label-deezer"
+            href="https://www.deezer.com/en/artist/389415161"
             target="_blank"
             rel="noopener"
-            aria-label="Instagram"
+            aria-label="Deezer"
           >
             <img
-              src="labels/strass-instagram.webp?v=12"
-              alt="Instagram"
+              src="labels/leopard-deezer.webp?v=26"
+              alt="Deezer"
               decoding="async"
             />
           </a>
+          </div>
 
+          <div class="label-row">
           <a
             class="label-link label-youtube"
             href="https://youtu.be/-gjMbGog5sU?si=s8XahSGEcQchLH_8"
@@ -617,13 +637,12 @@
             aria-label="YouTube"
           >
             <img
-              src="labels/strass-youtube.webp?v=10"
+              src="labels/leopard-youtube.webp?v=12"
               alt="YouTube"
               decoding="async"
             />
           </a>
           </div>
-
           <div class="label-row">
           <a
             class="label-link label-apple-music"
@@ -633,37 +652,18 @@
             aria-label="Apple Music"
           >
             <img
-              src="labels/strass-apple-music.webp?v=12"
+              src="labels/leopard-apple.webp?v=23"
               alt="Apple Music"
               decoding="async"
             />
           </a>
-
-          <a
-            class="label-link label-deezer"
-            href="https://www.deezer.com/en/artist/389415161"
-            target="_blank"
-            rel="noopener"
-            aria-label="Deezer"
-          >
-            <img
-              src="labels/strass-deezer.webp?v=10"
-              alt="Deezer"
-              decoding="async"
-            />
-          </a>
           </div>
+
         </div>
 
       </div>
     </header>
 
-    <!-- PETITE COLLECTION DE COQUILLAGES -->
-    <aside class="coquillages" aria-label="Petite collection de coquillages">
-      <span class="coquillage coquillage-cone-olive" role="button" tabindex="0" aria-label="Coquillage conique olive">
-        <img src="stickers/coquillage-cone-olive.webp" width="142" height="260" alt="" />
-      </span>
-    </aside>
     <div class="night" aria-hidden="true"></div>
     <audio id="insect-audio" src="audio/dragonfly.mp3" preload="auto"></audio>
     <audio id="star-audio" src="audio/shine.mp3" preload="auto"></audio>
@@ -676,30 +676,65 @@
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const TAU = Math.PI * 2;
 
-        // "fly"   : libellule, grands 8 dans l'air, battements d'ailes rapides.
-        // "crawl" : coccinelle et scarabées, marche lente et sinueuse, corps
-        //           toujours orienté dans l'axe du déplacement.
-        // base = orientation de la tête dans l'image, en degrés.
-        const specs = [
-          { sel: ".flyer-h", kind: "crawl", base: -90, ax: 0.34, ay: 0.36, fx: 1, fy: 2, px: 0.6, py: 4.2, rf: 2, rp: 1.1, period: 96, gait: 7.0, gaitAmp: 2.2 },
-          { sel: ".flyer-k", kind: "crawl", base: -90, ax: 0.38, ay: 0.40, fx: 2, fy: 1, px: 2.9, py: 0.7, rf: 3, rp: 2.4, period: 108, gait: 6.0, gaitAmp: 2.6 },
-          { sel: ".flyer-l", kind: "crawl", base: -90, ax: 0.33, ay: 0.38, fx: 1, fy: 3, px: 3.7, py: 2.6, rf: 2, rp: 4.1, period: 118, gait: 6.4, gaitAmp: 2.4 },
-          { sel: ".flyer-h2", kind: "crawl", base: -90, ax: 0.29, ay: 0.41, fx: 2, fy: 1, px: 2.4, py: 1.6, rf: 3, rp: 0.3, period: 103, gait: 6.8, gaitAmp: 2.1 },
-          { sel: ".flyer-h3", kind: "crawl", base: -90, ax: 0.42, ay: 0.28, fx: 1, fy: 2, px: 5.0, py: 3.3, rf: 4, rp: 2.9, period: 91, gait: 7.2, gaitAmp: 2.5 },
-          { sel: ".flyer-k2", kind: "crawl", base: -90, ax: 0.31, ay: 0.35, fx: 3, fy: 2, px: 1.2, py: 5.0, rf: 2, rp: 1.8, period: 112, gait: 5.8, gaitAmp: 2.7 },
-          { sel: ".flyer-k3", kind: "crawl", base: -90, ax: 0.40, ay: 0.33, fx: 1, fy: 2, px: 3.9, py: 0.5, rf: 5, rp: 4.4, period: 86, gait: 6.6, gaitAmp: 2.0 },
-          { sel: ".flyer-l2", kind: "crawl", base: -90, ax: 0.35, ay: 0.44, fx: 2, fy: 1, px: 0.9, py: 2.7, rf: 3, rp: 3.1, period: 124, gait: 6.2, gaitAmp: 2.6 },
-          { sel: ".flyer-l3", kind: "crawl", base: -90, ax: 0.27, ay: 0.37, fx: 2, fy: 3, px: 4.6, py: 1.1, rf: 4, rp: 0.9, period: 99, gait: 7.0, gaitAmp: 2.2 },
-        ]
-          .map((s) => {
-            const el = document.querySelector(s.sel);
-            return el
-              ? { ...s, el, img: el.querySelector("img"), rot: null }
-              : null;
-          })
+        // Papillons : vol simulé. Chaque espèce a sa propre orientation de
+        // tête dans l'image (base, en degrés) et son axe de battement :
+        // "x" quand le corps est vertical, "y" quand il est horizontal.
+        // sinon les ailes se déforment dans le mauvais sens.
+        // Chaque espèce apparaît deux fois : deux départs différents, donc
+        // deux trajectoires distinctes pour un même papillon.
+        const species = [
+          {
+            sel: ".flyer-p1", base: 0, axis: "y", steer: 0.9, turn: 0.40, flapHz: 3.1, flapAmp: 1.0,
+            starts: [
+              { hx: 0.22, hy: 0.28, dir: 0.4, spd: 0.098, phase: 0.0 },
+              { hx: 0.15, hy: 0.79, dir: 3.2, spd: 0.090, phase: 2.6 },
+            ],
+          },
+          {
+            sel: ".flyer-p2", base: -90, axis: "x", steer: 0.8, turn: 0.34, flapHz: 2.7, flapAmp: 1.1,
+            starts: [
+              { hx: 0.78, hy: 0.64, dir: 2.5, spd: 0.086, phase: 1.7 },
+              { hx: 0.84, hy: 0.20, dir: 5.1, spd: 0.078, phase: 3.9 },
+            ],
+          },
+          {
+            sel: ".flyer-p3", base: -90, axis: "x", steer: 0.7, turn: 0.30, flapHz: 2.5, flapAmp: 0.95,
+            starts: [
+              { hx: 0.64, hy: 0.74, dir: 4.2, spd: 0.082, phase: 3.1 },
+              { hx: 0.19, hy: 0.17, dir: 0.9, spd: 0.075, phase: 5.4 },
+            ],
+          },
+          {
+            sel: ".flyer-p4", base: 180, axis: "y", steer: 1.0, turn: 0.55, flapHz: 3.4, flapAmp: 1.15,
+            starts: [
+              { hx: 0.33, hy: 0.62, dir: 5.3, spd: 0.11, phase: 4.6 },
+              { hx: 0.76, hy: 0.86, dir: 1.8, spd: 0.10, phase: 1.2 },
+            ],
+          },
+        ];
+
+        const specs = species
+          .flatMap((s) =>
+            [...document.querySelectorAll(s.sel)].map((el, i) => {
+              const st = s.starts[i % s.starts.length];
+              return {
+                ...s,
+                ...st,
+                el,
+                img: el.querySelector(".butterfly"),
+                x: window.innerWidth * st.hx,
+                y: window.innerHeight * st.hy,
+                ang: st.dir,
+                vx: Math.cos(st.dir) * 40,
+                vy: Math.sin(st.dir) * 40,
+                rot: null,
+              };
+            })
+          )
           .filter((s) => s && s.img);
 
         const start = performance.now();
+        let last = start;
 
         // --- Clic sur un insecte -------------------------------------------
         // L'insecte continue son vol : on entend seulement son bruit
@@ -739,60 +774,69 @@
 
         const frame = (now) => {
           const t = (now - start) / 1000;
+          const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+          last = now;
           const W = window.innerWidth;
           const H = window.innerHeight;
 
           for (const s of specs) {
-            const ph = (t / s.period) * TAU;
-            const r = Math.min(W, H) * (s.kind === "fly" ? 0.046 : 0.026);
+            // --- Trajectoire en boucles ---------------------------------
+            // Le cap tourne lentement, presque toujours dans le même sens :
+            // la trajectoire décrit des cercles. Le rayon respire (le cap
+            // ralentit puis repart) et un petit bruit le fait dériver, donc
+            // les cercles ne se répètent jamais.
+            const turn =
+              s.turn * (0.78 + 0.30 * Math.sin(t * 0.11 + s.phase * 2.1)) +
+              Math.sin(t * 0.37 + s.phase * 3.3) * 0.09;
+            s.ang += turn * dt;
 
-            const x =
-              W * (0.5 + s.ax * Math.sin(s.fx * ph + s.px)) +
-              r * Math.cos(s.rf * ph + s.rp);
-            const y =
-              H * (0.5 + s.ay * Math.sin(s.fy * ph + s.py)) +
-              r * Math.sin(s.rf * ph + s.rp);
-
-            const dx =
-              W * s.ax * s.fx * Math.cos(s.fx * ph + s.px) -
-              r * s.rf * Math.sin(s.rf * ph + s.rp);
-            const dy =
-              H * s.ay * s.fy * Math.cos(s.fy * ph + s.py) +
-              r * s.rf * Math.cos(s.rf * ph + s.rp);
-
-            const heading = Math.atan2(dy, dx) * 180 / Math.PI;
-
-            // Lissage de l'orientation : l'insecte pivote au lieu de se
-            // retourner d'un coup dans les virages serrés.
-            const target = heading - s.base;
-            if (s.rot === null) {
-              s.rot = target;
-            } else {
-              const delta = ((target - s.rot + 540) % 360) - 180;
-              s.rot += delta * (s.kind === "fly" ? 0.16 : 0.1);
+            // Bords : on ramène doucement le cap vers l'intérieur.
+            const m = Math.min(W, H) * 0.18;
+            let ox = 0;
+            let oy = 0;
+            if (s.x < m) ox += (m - s.x) / m;
+            if (s.x > W - m) ox -= (s.x - (W - m)) / m;
+            if (s.y < m) oy += (m - s.y) / m;
+            if (s.y > H - m) oy -= (s.y - (H - m)) / m;
+            const olen = Math.min(1, Math.hypot(ox, oy));
+            if (olen > 0.001) {
+              const inward = Math.atan2(oy, ox);
+              let diff = ((inward - s.ang + Math.PI * 3) % TAU) - Math.PI;
+              s.ang += diff * Math.min(1, 2.0 * olen * dt);
             }
 
-            let bob = 0;
-            let extra = 0;
-            let scale = 1;
-            let sx = 1;
+            // Vitesse qui respire : accélérations et ralentissements lents.
+            const speed =
+              Math.min(W, H) * s.spd * (0.78 + 0.4 * Math.sin(t * 0.19 + s.phase * 2.9));
+            const tvx = Math.cos(s.ang) * speed;
+            const tvy = Math.sin(s.ang) * speed;
+            s.vx += (tvx - s.vx) * Math.min(1, s.steer * dt);
+            s.vy += (tvy - s.vy) * Math.min(1, s.steer * dt);
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
 
-            if (s.kind === "fly") {
-              // Battements d'ailes : oscillation rapide et légère.
-              const flap = Math.sin(t * 22 + s.px * 3);
-              sx = 1 + flap * 0.07;
-              bob = flap * 1.6;
-              extra = Math.sin(t * 1.9 + s.px) * 3 + flap * 1.2;
-              scale = 1 + Math.sin(t * 0.8 + s.px) * 0.03;
-            } else {
-              // Petits pas : le corps oscillle et rebondit à peine.
-              const gait = Math.sin(t * s.gait + s.px * 3);
-              extra = gait * s.gaitAmp;
-              bob = Math.abs(gait) * 0.8;
-            }
+            // --- Orientation : la tête mène -----------------------------
+            // On aligne la tête sur le cap (et non sur la vitesse lissée),
+            // pour qu'elle ouvre toujours la trajectoire, y compris en plein
+            // virage. Inclinaison légère dans les courbes.
+            const target = (s.ang * 180) / Math.PI - s.base;
+            s.rot = target;
+            const bank = Math.max(-6, Math.min(6, -turn * 14));
 
-            s.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%)`;
-            s.img.style.transform = `translateY(${bob.toFixed(2)}px) rotate(${(s.rot + extra).toFixed(2)}deg) scale(${scale.toFixed(3)}) scaleX(${sx.toFixed(3)})`;
+            // --- Ailes : battement lent et ample ------------------------
+            // Bouffées de quelques battements séparées de longues glisses.
+            const env = 0.5 + 0.5 * Math.sin(t * 0.38 + s.phase * 1.7);
+            const beat = Math.sin(t * s.flapHz * TAU + s.phase * 5);
+            const amp = (0.12 + 0.30 * env) * s.flapAmp;
+            const fold = 0.5 + 0.5 * beat;
+            const close = 1 - amp * fold; // repli, dans l'axe des ailes
+            const along = 1 + (1 - close) * 0.14; // léger étirement du corps
+            const sx = s.axis === "x" ? close : along;
+            const sy = s.axis === "x" ? along : close;
+            const bob = -(1 - close) * 14;
+
+            s.el.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0) translate(-50%, -50%)`;
+            s.img.style.transform = `translateY(${bob.toFixed(2)}px) rotate(${(s.rot + bank).toFixed(2)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
           }
 
           requestAnimationFrame(frame);
@@ -968,7 +1012,7 @@
           );
           // Les objets prennent la taille qu'ils ont sur la maquette : un
           // peu plus présents sur la peinture, sans devenir envahissants.
-          const BOOST = mobile ? 1.45 : 1.62;
+          const BOOST = mobile ? 1.72 : 1.95;
           // Sur téléphone, tout le monde s'aligne sur la taille du champignon.
           const champignon = base * 0.9 * BOOST * 0.95;
 
@@ -1000,34 +1044,58 @@
             let size = mobile
               ? champignon * between(0.93, 1.07)
               : Math.max(26, base * scale * BOOST);
+            // Les étoiles prennent un peu plus de place : elles remplissent
+            // les bandes libres en haut et en bas de la peinture.
+            if (kind === "sticker") size *= mobile ? 1.36 : 1.16;
             let w = wide ? size : size * ratio;
             let h = wide ? size / ratio : size;
 
             let spot = null;
 
-            for (let round = 0; round < 4 && !spot; round++) {
+            for (let round = 0; round < 7 && !spot; round++) {
               if (round) {
-                w *= 0.86;
-                h *= 0.86;
+                w *= 0.9;
+                h *= 0.9;
               }
               const candidates = [];
               for (let tryI = 0; tryI < 3000 && candidates.length < 80; tryI++) {
-                const rot = upright
-                  ? 0
-                  : kind === "shell"
-                    ? between(-26, 26)
-                    : rand() < 0.2
-                      ? between(-38, -22)
+                // Chaque étoile a son inclinaison propre, décidée dans le
+                // HTML : elles ne se ressemblent pas et se détachent mieux.
+                const fixed = Number(el.dataset.rot);
+                const rot = Number.isFinite(fixed) && el.dataset.rot !== ""
+                  ? fixed
+                  : upright
+                    ? 0
+                    : kind === "shell"
+                      ? between(-26, 26)
                       : rand() < 0.2
-                        ? between(22, 38)
-                        : between(-19, 19);
+                        ? between(-38, -22)
+                        : rand() < 0.2
+                          ? between(22, 38)
+                          : between(-19, 19);
                 const rad = (rot * Math.PI) / 180;
                 const ex = (Math.abs(w * Math.cos(rad)) + Math.abs(h * Math.sin(rad))) / 2;
                 const ey = (Math.abs(w * Math.sin(rad)) + Math.abs(h * Math.cos(rad))) / 2;
                 if (ex * 2 > W - edge * 2 || ey * 2 > H - edge * 2) continue;
 
-                const cx = between(edge + ex, W - edge - ex);
-                const cy = between(edge + ey, H - edge - ey);
+                // Répartition demandée : un exemplaire de chaque modèle à
+                // gauche, l'autre à droite.
+                const side = el.dataset.side;
+                let x0 = edge + ex;
+                let x1 = W - edge - ex;
+                if (side === "left") x1 = Math.min(x1, W / 2 - ex * 0.1);
+                if (side === "right") x0 = Math.max(x0, W / 2 + ex * 0.1);
+                const cx =
+                  x0 <= x1 ? between(x0, x1) : between(edge + ex, W - edge - ex);
+                // Et l'un en haut, l'autre en bas : jamais le même modèle
+                // face à face, pour éviter l'effet de répétition.
+                const vert = el.dataset.vert;
+                let y0 = edge + ey;
+                let y1 = H - edge - ey;
+                if (vert === "top") y1 = Math.min(y1, H / 2 - ey * 0.1);
+                if (vert === "bottom") y0 = Math.max(y0, H / 2 + ey * 0.1);
+                const cy =
+                  y0 <= y1 ? between(y0, y1) : between(edge + ey, H - edge - ey);
                 const cand = { cx, cy, hw: w / 2 + gap / 2, hh: h / 2 + gap / 2, a: rad, rot };
 
                 if (boxes.some((b) => hits(cand, b))) continue;
@@ -1039,7 +1107,18 @@
                 if (mobile) {
                   // Sur téléphone, on tire une place au hasard parmi celles
                   // qui conviennent : c'est ce qui casse les alignements.
-                  spot = candidates[Math.floor(rand() * candidates.length)];
+                  // Les étoiles du bas ont une cible douce, pour rester bien
+                  // réparties sous les boutons au lieu de s'entasser à gauche.
+                  const tx = Number(el.dataset.mtx);
+                  const ty = Number(el.dataset.mty);
+                  if (Number.isFinite(tx) && Number.isFinite(ty)) {
+                    const gx = tx * W;
+                    const gy = ty * H;
+                    const d2 = (c) => (c.cx - gx) ** 2 + (c.cy - gy) ** 2;
+                    spot = candidates.reduce((a, b) => (d2(b) < d2(a) ? b : a));
+                  } else {
+                    spot = candidates[Math.floor(rand() * candidates.length)];
+                  }
                 } else {
                   spot = candidates[0];
                 }
