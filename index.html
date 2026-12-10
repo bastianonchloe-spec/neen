@@ -150,16 +150,16 @@
           display: none;
         }
         .flyer-p1 {
-          --w: 44px;
+          --w: 35px;
         }
         .flyer-p2 {
-          --w: 100px;
+          --w: 80px;
         }
         .flyer-p3 {
-          --w: 102px;
+          --w: 82px;
         }
         .flyer-p4 {
-          --w: 52px;
+          --w: 42px;
         }
       }
 
@@ -420,11 +420,13 @@
 
       /* TITRES EN STRASS */
       .labels {
-        /* Les titres restent dans la largeur du logo : jamais au-delà. */
-        width: var(--logo-w);
-        /* La hauteur suit la largeur du logo : le mot le plus long (YOUTUBE)
+        /* Largeur des titres : celle du logo sur ordinateur, réduite sur
+           téléphone pour marquer la hiérarchie sous « neen ». */
+        --lw: var(--logo-w);
+        width: var(--lw);
+        /* La hauteur suit cette largeur : le mot le plus long (YOUTUBE)
            remplit la largeur, les autres restent centrés dessous. */
-        --h: min(calc(var(--logo-w) / 5.13), 12.5vh);
+        --h: min(calc(var(--lw) / 5.13), 12.5vh);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -507,10 +509,11 @@
         transform: translateY(-2px);
       }
 
-      /* Téléphone : mêmes proportions, un titre par ligne. */
+      /* Téléphone : mêmes proportions, un titre par ligne, et des titres
+         plus petits que le logo pour créer une vraie hiérarchie. */
       @media (max-width: 700px) {
         .labels {
-          width: var(--logo-w);
+          --lw: calc(var(--logo-w) * 0.78);
         }
 
         .label-row {
@@ -594,7 +597,7 @@
         </span>
       </div>
       <div class="hero-inner">
-        <img class="site-logo" src="logo-neen-chenille.webp?v=1" alt="neen" />
+        <img class="site-logo" src="logo-neen-chenille.webp?v=4" alt="neen" />
         <div class="labels">
           <div class="label-row">
           <a
@@ -621,7 +624,7 @@
             aria-label="Deezer"
           >
             <img
-              src="labels/leopard-deezer.webp?v=26"
+              src="labels/leopard-deezer.webp?v=28"
               alt="Deezer"
               decoding="async"
             />
@@ -733,6 +736,24 @@
           )
           .filter((s) => s && s.img);
 
+        // Bloc logo + libellés : les papillons le contournent, ils ne
+        // passent jamais derrière le texte.
+        const heroInner = document.querySelector(".hero-inner");
+        let block = null;
+        const measure = () => {
+          if (heroInner) {
+            const r = heroInner.getBoundingClientRect();
+            block = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+          }
+          for (const s of specs) {
+            s.rad = Math.max(14, Math.max(s.el.offsetWidth, s.el.offsetHeight) * 0.42);
+          }
+        };
+        measure();
+        window.addEventListener("resize", measure);
+        window.addEventListener("orientationchange", measure);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
         const start = performance.now();
         let last = start;
 
@@ -803,6 +824,52 @@
               const inward = Math.atan2(oy, ox);
               let diff = ((inward - s.ang + Math.PI * 3) % TAU) - Math.PI;
               s.ang += diff * Math.min(1, 2.0 * olen * dt);
+            }
+
+            // --- Contournement du bloc texte ----------------------------
+            if (block) {
+              const pad = s.rad + 16;
+              const L = block.l - pad;
+              const R = block.r + pad;
+              const T = block.t - pad;
+              const B = block.b + pad;
+              // Approche : on infléchit le cap pour glisser le long du bloc.
+              const dx = Math.max(L - s.x, 0, s.x - R);
+              const dy = Math.max(T - s.y, 0, s.y - B);
+              const dist = Math.hypot(dx, dy);
+              const zone = Math.min(W, H) * 0.16;
+              if (dist < zone) {
+                let ax = s.x < (L + R) / 2 ? -1 : 1;
+                let ay = s.y < (T + B) / 2 ? -1 : 1;
+                if (s.x > L && s.x < R) ax = 0;
+                if (s.y > T && s.y < B) ay = 0;
+                if (!ax && !ay) ax = s.vx >= 0 ? 1 : -1;
+                const away = Math.atan2(ay, ax);
+                const diff = ((away - s.ang + Math.PI * 3) % TAU) - Math.PI;
+                s.ang += diff * Math.min(1, 2.4 * (1 - dist / zone) * dt);
+              }
+              // Sécurité : si un papillon touche le bloc, on le repousse.
+              if (s.x > L && s.x < R && s.y > T && s.y < B) {
+                const dL = s.x - L;
+                const dR = R - s.x;
+                const dT = s.y - T;
+                const dB = B - s.y;
+                const m = Math.min(dL, dR, dT, dB);
+                if (m === dL) {
+                  s.x = L;
+                  s.vx = -Math.abs(s.vx) * 0.7;
+                } else if (m === dR) {
+                  s.x = R;
+                  s.vx = Math.abs(s.vx) * 0.7;
+                } else if (m === dT) {
+                  s.y = T;
+                  s.vy = -Math.abs(s.vy) * 0.7;
+                } else {
+                  s.y = B;
+                  s.vy = Math.abs(s.vy) * 0.7;
+                }
+                s.ang = Math.atan2(s.vy, s.vx);
+              }
             }
 
             // Vitesse qui respire : accélérations et ralentissements lents.
