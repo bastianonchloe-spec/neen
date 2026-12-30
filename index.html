@@ -143,12 +143,12 @@
       .flyer-p4 {
         --w: clamp(44px, 4vw, 62px);
       }
+      .flyer-p5 {
+        --w: clamp(100px, 9.4vw, 144px);
+      }
 
       /* Téléphone : un seul papillon de chaque variété. */
       @media (max-width: 700px) {
-        .flyer-dup {
-          display: none;
-        }
         .flyer-p1 {
           --w: 35px;
         }
@@ -160,6 +160,9 @@
         }
         .flyer-p4 {
           --w: 42px;
+        }
+        .flyer-p5 {
+          --w: 84px;
         }
       }
 
@@ -541,8 +544,9 @@
   <body>
     <!-- LOGO -->
     <header class="hero">
-      <!-- STICKERS ÉPARPILLÉS : dix étoiles, chaque modèle en double,
-           un exemplaire à gauche et un à droite. -->
+      <!-- STICKERS ÉPARPILLÉS : chaque étoile en double, un exemplaire à gauche
+           et un à droite ; un seul cœur et une seule spirale de chaque modèle,
+           répartis à parts égales en haut et en bas de l'écran. -->
       <div class="stickers">
         <!-- Étoiles : zoom au survol, scintillement au clic. -->
         <img class="sticker sticker-star" data-side="left" data-vert="top" data-rot="-31" src="stickers/etoile-vache.webp" width="520" height="487" alt="" decoding="async" data-size="1" />
@@ -551,10 +555,12 @@
         <img class="sticker sticker-star" data-side="left" data-vert="bottom" data-mtx=".16" data-mty=".79" data-rot="-9" src="stickers/etoile-leopard.webp" width="520" height="496" alt="" decoding="async" data-size=".92" />
         <img class="sticker sticker-star" data-side="left" data-vert="top" data-rot="-12" src="stickers/etoile-clous.webp?v=1" width="757" height="709" alt="" decoding="async" data-size="1" />
         <img class="sticker sticker-star" data-side="right" data-vert="bottom" data-mtx=".84" data-mty=".79" data-rot="22" src="stickers/etoile-clous.webp?v=1" width="757" height="709" alt="" decoding="async" data-size=".92" />
-        <img class="sticker sticker-star" data-side="right" data-vert="top" data-rot="14" src="stickers/etoile-feutre-marron.webp?v=1" width="378" height="359" alt="" decoding="async" data-size=".85" />
-        <img class="sticker sticker-star" data-side="left" data-vert="bottom" data-mtx=".33" data-mty=".92" data-rot="-4" src="stickers/etoile-feutre-marron.webp?v=1" width="378" height="359" alt="" decoding="async" data-size=".8" />
-        <img class="sticker sticker-star" data-side="left" data-vert="top" data-rot="-26" src="stickers/etoile-ornement.webp?v=1" width="501" height="481" alt="" decoding="async" data-size=".85" />
-        <img class="sticker sticker-star" data-side="right" data-vert="bottom" data-mtx=".67" data-mty=".92" data-rot="31" src="stickers/etoile-ornement.webp?v=1" width="501" height="481" alt="" decoding="async" data-size=".8" />
+        <!-- Spirales chromées : un tour complet sur elles-mêmes au survol. -->
+        <img class="sticker sticker-spin" data-side="right" data-vert="bottom" data-mtx=".86" data-mty=".90" data-rot="6" src="stickers/spirale-chrome-2.webp" width="560" height="532" alt="" decoding="async" data-size=".76" data-shrink=".76" />
+        <img class="sticker sticker-spin" data-side="left" data-vert="bottom" data-mtx=".18" data-mty=".82" data-rot="-5" src="stickers/spirale-chrome-3.webp" width="477" height="470" alt="" decoding="async" data-size=".76" data-shrink=".76" />
+        <!-- Cœurs argentés. -->
+        <img class="sticker sticker-star" data-side="right" data-vert="top" data-mtx=".84" data-mty=".10" data-rot="11" src="stickers/coeur-argent-1.webp" width="195" height="151" alt="" decoding="async" data-size=".7" />
+        <img class="sticker sticker-star" data-side="left" data-vert="top" data-mtx=".16" data-mty=".12" data-rot="-8" src="stickers/coeur-argent-2.webp" width="212" height="214" alt="" decoding="async" data-size=".7" />
       </div>
       <!-- PAPILLONS EN VOL -->
       <div class="flyers">
@@ -578,24 +584,9 @@
             <img class="wing" src="stickers/papillon-rose.webp" alt="" decoding="async" />
           </span>
         </span>
-        <span class="flyer flyer-dup flyer-p1" style="--s: 0.86" role="button" tabindex="0" aria-label="Papillon">
-          <span class="butterfly" style="--ar: 0.442">
-            <img class="wing" src="stickers/papillon-mite.webp" alt="" decoding="async" />
-          </span>
-        </span>
-        <span class="flyer flyer-dup flyer-p2" style="--s: 0.88" role="button" tabindex="0" aria-label="Papillon">
-          <span class="butterfly" style="--ar: 1.392">
-            <img class="wing" src="stickers/papillon-paon.webp" alt="" decoding="async" />
-          </span>
-        </span>
-        <span class="flyer flyer-dup flyer-p3" style="--s: 0.9" role="button" tabindex="0" aria-label="Papillon">
-          <span class="butterfly" style="--ar: 1.364">
-            <img class="wing" src="stickers/papillon-blanc.webp" alt="" decoding="async" />
-          </span>
-        </span>
-        <span class="flyer flyer-dup flyer-p4" style="--s: 0.84" role="button" tabindex="0" aria-label="Papillon">
-          <span class="butterfly" style="--ar: 0.53">
-            <img class="wing" src="stickers/papillon-rose.webp" alt="" decoding="async" />
+        <span class="flyer flyer-p5" role="button" tabindex="0" aria-label="Papillon">
+          <span class="butterfly" style="--ar: 2.045">
+            <img class="wing" src="stickers/papillon-mite-blanche.webp?v=2" width="720" height="352" alt="" decoding="async" />
           </span>
         </span>
       </div>
@@ -627,7 +618,7 @@
             aria-label="Deezer"
           >
             <img
-              src="labels/leopard-deezer.webp?v=29"
+              src="labels/leopard-deezer.webp?v=31"
               alt="Deezer"
               decoding="async"
             />
@@ -658,7 +649,7 @@
             aria-label="Apple Music"
           >
             <img
-              src="labels/leopard-apple.webp?v=23"
+              src="labels/leopard-apple.webp?v=26"
               alt="Apple Music"
               decoding="async"
             />
@@ -686,8 +677,7 @@
         // tête dans l'image (base, en degrés) et son axe de battement :
         // "x" quand le corps est vertical, "y" quand il est horizontal.
         // sinon les ailes se déforment dans le mauvais sens.
-        // Chaque espèce apparaît deux fois : deux départs différents, donc
-        // deux trajectoires distinctes pour un même papillon.
+        // Chaque espèce apparaît une fois, avec son point de départ propre.
         const species = [
           {
             sel: ".flyer-p1", base: 0, axis: "y", steer: 0.9, turn: 0.40, flapHz: 3.1, flapAmp: 1.0,
@@ -715,6 +705,12 @@
             starts: [
               { hx: 0.33, hy: 0.62, dir: 5.3, spd: 0.11, phase: 4.6 },
               { hx: 0.76, hy: 0.86, dir: 1.8, spd: 0.10, phase: 1.2 },
+            ],
+          },
+          {
+            sel: ".flyer-p5", base: -90, axis: "x", steer: 0.85, turn: 0.40, flapHz: 2.4, flapAmp: 1.05,
+            starts: [
+              { hx: 0.46, hy: 0.32, dir: 2.2, spd: 0.09, phase: 0.7 },
             ],
           },
         ];
@@ -1144,6 +1140,7 @@
             let size = mobile
               ? champignon * between(0.93, 1.07)
               : Math.max(26, base * scale * BOOST);
+            size *= Number(el.dataset.shrink) || 1;
             // Les étoiles prennent un peu plus de place : elles remplissent
             // les bandes libres en haut et en bas de la peinture.
             if (kind === "sticker") size *= mobile ? 1.36 : 1.16;
